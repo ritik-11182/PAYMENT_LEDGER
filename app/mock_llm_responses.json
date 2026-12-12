@@ -1,0 +1,12 @@
+{
+  "How much did I send to Rahul last month?": {"type": 1, "counterparty": "Rahul", "from": "2026-08-01", "to": "2026-08-31"},
+  "How much did I send to Priya in August 2026?": {"type": 1, "counterparty": "Priya", "from": "2026-08-01", "to": "2026-08-31"},
+  "How much did I send to Rahul between 1 August and 30 September 2026?": {"type": 1, "counterparty": "Rahul", "from": "2026-08-01", "to": "2026-09-30"},
+  "How much did I pay Kiran in August 2026?": {"type": 1, "counterparty": "Kiran", "from": "2026-08-01", "to": "2026-08-31"},
+  "How much money did I receive in August 2026?": {"type": 2, "from": "2026-08-01", "to": "2026-08-31"},
+  "What did I receive in September 2026?": {"type": 2, "from": "2026-09-01", "to": "2026-09-30"},
+  "What was my largest transfer in August 2026?": {"type": 3, "from": "2026-08-01", "to": "2026-08-31"},
+  "What was my biggest transfer in September 2026?": {"type": 3, "from": "2026-09-01", "to": "2026-09-30"},
+  "How many transfers did I make in August 2026?": {"type": 4, "from": "2026-08-01", "to": "2026-08-31"},
+  "How many transactions did I have between 1 July and 30 September 2026?": {"type": 4, "from": "2026-07-01", "to": "2026-09-30"}
+}

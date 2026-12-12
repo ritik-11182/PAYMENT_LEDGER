@@ -1,0 +1,58 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: wallet
+      POSTGRES_PASSWORD: wallet
+      POSTGRES_DB: wallet
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wallet -d wallet"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  migrate:
+    build: .
+    command: ["python", "-m", "app.db"]
+    environment: &app_env
+      DATABASE_URL: postgresql://wallet:wallet@db:5432/wallet
+      LLM_PROVIDER: ${LLM_PROVIDER:-mock}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.openai.com/v1}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
+      WITHDRAWAL_FEE_PAISE: ${WITHDRAWAL_FEE_PAISE:-0}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    build: .
+    environment: *app_env
+    ports:
+      - "8000:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  worker:
+    build: .
+    command: ["python", "-m", "app.worker"]
+    environment:
+      <<: *app_env
+      NIGHTLY_AT_UTC: ${NIGHTLY_AT_UTC:-20:30}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  # docker compose run --rm tests
+  tests:
+    build: .
+    profiles: ["test"]
+    command: ["pytest", "-q"]
+    environment:
+      TEST_ADMIN_DATABASE_URL: postgresql://wallet:wallet@db:5432/postgres
+    depends_on:
+      db:
+        condition: service_healthy
